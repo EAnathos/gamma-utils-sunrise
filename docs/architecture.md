@@ -6,7 +6,7 @@
 - Pinned Sunrise build: `94256510f74e6843754e0a93fd9e4da7e45b1056` (see `sunrise-mod.toml`).
 - This is a clean-room Sunrise implementation of the behavior publicly documented for [Sjouwer/gamma-utils](https://github.com/Sjouwer/gamma-utils), whose license is LGPL-3.0. No original source code, icons, translations or data files are copied into this repository.
 - The initialization commit contains only the Sunrise scaffold, documentation and pure brightness arithmetic. There are no feature hooks yet: the README status list is authoritative.
-- The original was a Fabric client mod built from mixins, Cloth Config, Mod Menu, Sodium compatibility and client commands. None of those dependencies transfer to a Sunrise native mod; settings, keybinds, client commands and hooks must be used instead.
+- The original is a Fabric client mod documented with configurable gamma and night vision, keybinds and commands. Fabric APIs and configuration GUI libraries do not transfer to a Sunrise native mod; Sunrise settings, keybinds, client commands and hooks must be used instead.
 
 ## Verified SDK behavior
 
@@ -16,7 +16,7 @@ Checked against the pinned SDK with `cargo sunrise-mod hooks <term> --all` and t
 - `ClientGraphicsOptions.brightness` is a read-only client options snapshot (`0..=1`). A mod cannot write vanilla gamma through the API.
 - `compute_fog_color`, `render_fog` and `camera_submersion` are writable client hooks. Fog colour components and distances must be finite and in the documented ranges; invalid requests are discarded as a whole.
 - `LivingRef::effect_blend_factor` only reads effect blending on the client. `LivingRef::add_effect` and the mob-effect lifecycle hooks are server-side, so a client-only mod cannot grant vanilla night vision.
-- Key mappings, mod settings, client commands and local chat lines are registered through `mod_api`. Command literals allow lowercase letters, digits, `_` and `-`, not `:`, so the original's optional namespaced command prefix has no direct equivalent.
+- Key mappings, mod settings, client commands and local chat lines are registered through `mod_api`. Command literals allow lowercase letters, digits, `_` and `-`, not `:`; design any command names accordingly.
 - `register_render_pipelines` and `render_level_stage` allow custom drawing, but custom geometry does not retroactively change vanilla lightmap/gamma shading. Shader packs may own terrain and composite passes.
 
 Authoritative sources: `/home/eanathos/Documents/Github/sunrise-src/docs/modding/src/how-to/mod-settings.md`, `how-to/client/input.md`, `how-to/client/client-effects.md`, `how-to/client/render-pipelines.md`, and the generated hook notes in the pinned SDK.
