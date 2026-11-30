@@ -29,8 +29,6 @@ The README describes player-facing behavior. See [the development guide](docs/de
 - Do not commit directly to `main`, force-push shared branches or delete shared branches.
 - Keep pull requests focused. Update the README when player-facing behavior changes and `docs/architecture.md` when technical decisions change.
 
-<!-- Villagefolk-style projects may add `dev` as the integration branch: topic branches from `dev`, PRs back to `dev`, reviewed merges into `main` for release. State it here if used. -->
-
 ## Commit messages
 
 Use a concise Conventional Commit subject:
@@ -49,8 +47,8 @@ Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build` and `c
 - Store user preferences in Sunrise settings; keep animation and detection state transient.
 - Handle disconnect, world change and unload as explicit reset paths.
 - Avoid server hooks, networking and mandatory dependencies unless a feature requires them.
-
-<!-- For a port, add: reimplement original behavior with Sunrise hooks and APIs rather than translating Java calls one-to-one; preserve the original license notice. -->
+- This is a clean-room port. Use the original project's public documentation and observed behavior only. Do not copy or adapt its Java source, icon, translations, data files or other copyrighted material, and do not paste code or text from it into a pull request.
+- Record any provenance or licensing question in [docs/architecture.md](docs/architecture.md) before implementing a feature.
 
 ## Pull requests
 

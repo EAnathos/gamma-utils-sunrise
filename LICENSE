@@ -2,9 +2,11 @@ Gamma Utils (Sunrise) license
 
 Required Notice: Copyright (c) 2026 EAnathos (https://github.com/EAnathos/gamma-utils-sunrise)
 
-The Sunrise-specific source code, configuration data, and documentation in this repository are licensed under the PolyForm Noncommercial License 1.0.0 below.
+The source code, configuration data, and documentation in this repository are licensed under the PolyForm Noncommercial License 1.0.0 below.
 
-<!-- For a port, state the original project's license here. Its copyright and permission notice must be kept in the "Original code and assets" section below. -->
+Original project
+
+This is an independent Sunrise implementation of the behavior publicly documented for Sjouwer's Gamma Utils (https://github.com/Sjouwer/gamma-utils), which is distributed under the GNU Lesser General Public License v3.0. No source code, icons, translations, data files or other copyrighted material from that project are copied into this repository. The original project and its license are credited for provenance only.
 
 ---
 
@@ -81,9 +83,3 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 **Your licenses** are all the licenses granted to you for the software under these terms.
 
 **Use** means anything you do with the software requiring one of your licenses.
-
----
-
-# Original code and assets
-
-<!-- For a port, paste the original project's copyright notice and full permission license text here. Remove this section for a mod with no third-party original. -->
