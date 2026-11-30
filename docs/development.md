@@ -25,7 +25,19 @@ At the scaffold stage, `cargo sunrise-mod check` validates metadata and `cargo t
 
 ## In-game verification
 
-Not applicable to the initialization commit. Once hooks exist, use a separate Sunrise launcher instance with the mod enabled and record checks for:
+Use the dedicated Sunrise launcher instance at `/home/eanathos/.local/share/sunrise/game/instances/gamma-utils-sunrise/` with only this mod inside. Create or refresh it after each build:
+
+```sh
+cargo sunrise-mod build
+INSTANCE=/home/eanathos/.local/share/sunrise/game/instances/gamma-utils-sunrise
+mkdir -p "$INSTANCE/sunrise-native-mods"
+cp target/sunrise-mod/gamma_utils_sunrise.smod "$INSTANCE/sunrise-native-mods/gamma_utils_sunrise.smod"
+printf 'mod.gamma_utils_sunrise:true\n' > "$INSTANCE/sunrise-mods.txt"
+```
+
+Launch that instance from the Sunrise launcher for manual testing and screenshots. Keep it single-mod so screenshots and behavior checks are not polluted by other mods.
+
+Not applicable to the initialization commit. Once hooks exist, record checks for:
 
 1. Toggling and stepping brightness within configured bounds.
 2. Reset paths on disconnect, level unload and world change.
