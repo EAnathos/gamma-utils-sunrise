@@ -1,0 +1,7 @@
+summary = "Raise gamma beyond the vanilla brightness limit and tune it with keybinds."
+description = "Gamma Utils brings Sjouwer's configurable fullbright utility to Sunrise. Players can raise gamma far beyond the vanilla brightness slider, toggle between configured levels, and step brightness up or down with keybinds. The Sunrise port is client-only and replaces Fabric-specific mixins with supported Sunrise hooks and settings."
+categories = ["utility"]
+
+[[screenshots]]
+path = "page/gallery/gamma_utils_sunrise-in-game.png"
+caption = "Gamma Utils shown in game"
