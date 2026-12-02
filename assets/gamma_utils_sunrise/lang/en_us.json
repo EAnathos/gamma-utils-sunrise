@@ -1,0 +1,12 @@
+{
+  "gamma_utils_sunrise.setting.gamma": "Gamma level",
+  "gamma_utils_sunrise.setting.gamma.tooltip": "Brightness percentage used while enabled. 100 is vanilla; 500 is 7.5x vanilla, the brightest.",
+  "gamma_utils_sunrise.setting.enabled": "Enabled",
+  "gamma_utils_sunrise.setting.enabled.tooltip": "Apply the gamma level. G toggles this; stepping also enables it.",
+  "gamma_utils_sunrise.setting.messages": "Show chat messages",
+  "gamma_utils_sunrise.setting.messages.tooltip": "Print gamma changes to chat. Turn this off to keep the log quiet.",
+  "gamma_utils_sunrise.key.category": "Gamma Utils",
+  "gamma_utils_sunrise.key.step_up": "Increase gamma",
+  "gamma_utils_sunrise.key.step_down": "Decrease gamma",
+  "gamma_utils_sunrise.key.toggle": "Toggle gamma"
+}
