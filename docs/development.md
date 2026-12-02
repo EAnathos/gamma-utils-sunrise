@@ -1,6 +1,6 @@
 # Development guide
 
-This guide covers local development for Gamma Utils. Player-facing status is described in the [README](../README.md).
+This guide covers local development for Gamma Utils. Player-facing behavior is described in the [README](../README.md).
 
 ## Requirements
 
@@ -9,51 +9,61 @@ This guide covers local development for Gamma Utils. Player-facing status is des
 
 The target Sunrise build is pinned in `sunrise-mod.toml`. The first check fetches the matching SDK into the ignored `.sunrise/` directory.
 
-## Build and check
+## Build, check and test
 
 From the repository root:
 
 ```sh
+cargo test
 cargo sunrise-mod check
 cargo sunrise-mod build
-cargo test
 ```
 
-The build writes the mod package to `target/sunrise-mod/gamma_utils_sunrise.smod`. Commit `Cargo.lock` for this native mod.
+The build writes the mod package to `target/sunrise-mod/gamma_utils_sunrise.smod` and the registry page archive to `target/sunrise-mod/gamma_utils_sunrise.page.tar`. Commit `Cargo.lock` for this native mod.
 
-At the scaffold stage, `cargo sunrise-mod check` validates metadata and `cargo test` exercises `src/gamma.rs`. Feature hooks do not exist yet.
+`cargo sunrise-mod check` scans the mod's own source and skips the mixin helper, which is compiled inside the game rather than against the mod API. Keep the helper file name distinct from every `mod name;` declaration so the scan can tell them apart.
+
+`Cargo.toml` excludes repository-only files (`CONTRIBUTING.md`, `docs/`, `page/`, `page.toml`) from the Cargo source list. The pinned game build accepts only Cargo/source files, `assets/`, `data/` and `icon.png` in a native package, so keeping those files out avoids an `unexpected package path` warning at startup.
+
+## The native image
+
+Sunrise native mods do not run directly from a `.smod`. The launcher compiles all enabled native mods into a per-instance game image. Replacing only the `.smod` does not change a running image.
+
+For the dedicated test instance:
+
+```sh
+INSTANCE=/home/eanathos/.local/share/sunrise/game/instances/gamma-utils-sunrise
+cargo sunrise-mod build
+cp target/sunrise-mod/gamma_utils_sunrise.smod "$INSTANCE/sunrise-native-mods/gamma_utils_sunrise.smod"
+sunrise-launcher native-build --instance gamma-utils-sunrise --trust-native-code
+```
+
+Close the game before `native-build`; the launcher refuses to update a profile that is in use. Do not run the game from this guide automatically: launch it through the launcher yourself, then test. The current image was built with launcher `1.4.1`.
 
 ## In-game verification
 
-Use the dedicated Sunrise launcher instance at `/home/eanathos/.local/share/sunrise/game/instances/gamma-utils-sunrise/` with only this mod inside. Create or refresh it after each build:
+Use the dedicated single-mod instance so screenshots and behavior are not polluted by other mods. After installing a new native image and launching it:
 
-```sh
-cargo sunrise-mod build
-INSTANCE=/home/eanathos/.local/share/sunrise/game/instances/gamma-utils-sunrise
-mkdir -p "$INSTANCE/sunrise-native-mods"
-cp target/sunrise-mod/gamma_utils_sunrise.smod "$INSTANCE/sunrise-native-mods/gamma_utils_sunrise.smod"
-printf 'mod.gamma_utils_sunrise:true\n' > "$INSTANCE/sunrise-mods.txt"
-```
+1. **Toggle**: press G. Chat should say exactly `[Gamma Utils] Gamma ON` and `[Gamma Utils] Gamma OFF`, with no percentage or "saved" text. The level in Options > Mods > Gamma Utils must not change when toggling.
+2. **Persistence**: set a level, turn it off, then on. The same level must return. Quit and relaunch while off, then turn it on: the same level must still return.
+3. **Stepping**: `=` and `-` (defaults, rebindable) move the level by 10% between 0 and 500. Stepping enables the effect if it was off.
+4. **Hold to repeat**: hold a step key. The level must keep moving at the operating system's repeat rate and stop at 0 or 500.
+5. **Logging setting**: Options > Mods > Gamma Utils > Config, turn `Show chat messages` off. G and the step keys must keep working with no new chat lines. Turn it back on to restore feedback.
+6. **Visual effect**: in a dark cave or at night, compare 500% with `Enabled` off. Terrain geometry and the lightmap must visibly brighten at 500%, not just distant fog. 500% should be brighter than 300%.
+7. **Restart**: relaunch and confirm the mod still loads with no mixin error in `logs/latest.log`.
 
-Launch that instance from the Sunrise launcher for manual testing and screenshots. Keep it single-mod so screenshots and behavior checks are not polluted by other mods.
-
-Not applicable to the initialization commit. Once hooks exist, record checks for:
-
-1. Toggling and stepping brightness within configured bounds.
-2. Reset paths on disconnect, level unload and world change.
-3. Fog and night-vision approximations in dark areas, caves and weather.
-4. Behaviour with shader packs active and inactive.
-5. Multiplayer join/leave with only the client installing the mod.
-
-Record the Sunrise build and selected settings when reporting a brightness, input or rendering issue. To run directly, use `cargo sunrise-mod run --resources <prepared-resources> -- --world <world>` with resources prepared from the user's own Java Edition install; never download Mojang files.
+Record the launcher build and selected settings when reporting a brightness, input or rendering issue.
 
 ## Project map
 
 ```text
-assets/gamma_utils_sunrise/lang/  Settings labels and keybind names (planned)
-docs/architecture.md              Verified SDK findings and implementation decisions
-src/lib.rs                        Sunrise hook surface (empty at scaffold stage)
-src/gamma.rs                      Pure brightness arithmetic
+assets/gamma_utils_sunrise/lang/  Setting labels, tooltips and keybind names
+docs/architecture.md              Hook design, gamma curve and verification notes
+icon.png                          Launcher and registry icon (512x512)
+page/gallery/                     Real in-game screenshots
+src/lib.rs                        Settings, keys, chat feedback and the render scale
+src/gamma.rs                      Pure percentage math and the brightness curve
+src/mixins/brightness.rs          Native HEAD mixin writing Renderer.gamma
 ```
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md) for branch, commit and pull request conventions.
