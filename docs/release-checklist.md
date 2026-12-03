@@ -11,7 +11,10 @@
 - [x] Refresh the real screenshots under `page/gallery/` with the final 7.5x build.
 - [x] Repository registered with the Sunrise registry and its pull request merged.
 - [x] Update version and release notes through Sunrise's release tooling.
-- [ ] Verify repository description, registry metadata and README links.
+- [x] Verify repository description, registry metadata and README links (verified in the registry release PR).
 - [x] Confirm the built package contains no local SDK or build artifacts.
+- [x] First release `v0.1.0` published with signed `.smod` and page assets.
+- [x] Registry release PR opened and all registry checks pass.
+- [ ] Registry reviewer merges the first release PR, which lists the project in Discover.
 
-The first public version, `0.1.0`, was released on 2026-12-03. Hold `1.0.0` until the tracked issues and required in-game checks are resolved.
+The first public version, `0.1.0`, was released on 2026-12-03. Its registry release PR is open for review. Hold `1.0.0` until the tracked issues and required in-game checks are resolved.
