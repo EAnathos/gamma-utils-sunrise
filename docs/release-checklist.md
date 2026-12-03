@@ -1,6 +1,6 @@
 # Release checklist
 
-- [ ] Changes are reviewed and merged to `main` from a topic branch.
+- [x] Changes are reviewed and merged to `main` from a topic branch.
 - [x] Sunrise build and supported game version are correct in `sunrise-mod.toml`.
 - [x] `cargo sunrise-mod check` and `cargo sunrise-mod build` succeed, and the source scan reports the API surface it judged.
 - [x] `cargo test` passes, including the pure brightness arithmetic in `src/gamma.rs`.
@@ -9,9 +9,9 @@
 - [x] Confirm no original Java source, icon, translation or data file from the LGPL original was copied; `LICENSE` records only provenance.
 - [x] `icon.png` is square, 512x512 and under 256 KiB.
 - [x] Refresh the real screenshots under `page/gallery/` with the final 7.5x build.
-- [ ] Repository registered with the Sunrise registry and its pull request merged.
-- [ ] Update version and release notes through Sunrise's release tooling.
+- [x] Repository registered with the Sunrise registry and its pull request merged.
+- [x] Update version and release notes through Sunrise's release tooling.
 - [ ] Verify repository description, registry metadata and README links.
 - [x] Confirm the built package contains no local SDK or build artifacts.
 
-The first public version will be `0.1.0`. Hold `1.0.0` until the tracked issues and required in-game checks are resolved.
+The first public version, `0.1.0`, was released on 2026-12-03. Hold `1.0.0` until the tracked issues and required in-game checks are resolved.
