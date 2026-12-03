@@ -1,0 +1,3 @@
+summary = "Raise gamma beyond the vanilla brightness limit and tune it with keybinds."
+description = "Gamma Utils brings the configurable fullbright idea to Sunrise. Players can raise gamma far beyond the vanilla brightness slider, toggle between configured levels, and step brightness up or down with keybinds. This independent Sunrise port is client-only and is being built from public behavior rather than copied Java code."
+categories = ["utility"]

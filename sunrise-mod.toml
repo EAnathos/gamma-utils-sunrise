@@ -1,0 +1,12 @@
+id = "gamma_utils_sunrise"
+name = "Gamma Utils"
+version = "0.1.0"
+description = "Client-side gamma, brightness and night vision controls for Sunrise."
+authors = ["EAnathos"]
+license = "PolyForm-Noncommercial-1.0.0"
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "client"
+
+[native]
+game = "26.3"
+sunrise = "94256510f74e6843754e0a93fd9e4da7e45b1056"
