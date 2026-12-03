@@ -1,6 +1,6 @@
 id = "gamma_utils_sunrise"
 name = "Gamma Utils"
-version = "0.0.0"
+version = "0.1.0"
 description = "Client-side gamma and brightness controls for Sunrise."
 authors = ["EAnathos"]
 license = "PolyForm-Noncommercial-1.0.0"

@@ -1,6 +1,6 @@
 [package]
 name = "mod-gamma_utils_sunrise"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 # Repository-only docs stay out of the .smod: the pinned game build accepts
 # Cargo/source files, assets, data and the icon in a native package.
