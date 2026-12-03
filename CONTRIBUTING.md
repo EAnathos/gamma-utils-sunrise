@@ -56,7 +56,7 @@ Explain the user-visible change, implementation approach and API assumptions. In
 
 ## Release process
 
-Prepare releases from a clean, up-to-date `main` with Sunrise's release tooling once the mod is functional and registry-ready. Verify version, icon, page, metadata and in-game behavior. The first public version is `0.1.0`; hold `1.0.0` until the required checks are resolved. Do not hand-edit generated release assets or signing data.
+Prepare releases from a clean, up-to-date `main` with Sunrise's release tooling once the mod is functional and registry-ready. Verify version, icon, page, metadata and in-game behavior. `0.1.0` is the first public release; hold `1.0.0` until the required checks are resolved. Do not hand-edit generated release assets or signing data.
 
 ## License
 

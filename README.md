@@ -2,7 +2,7 @@
 
 An independent Sunrise implementation of the client-side gamma/brightness utility. Raise brightness beyond the vanilla slider, toggle it with a key, and step it while playing.
 
-**Current status:** implemented and verified in-game, including the 7.5x high end, with final gallery screenshots. Registry submission remains before release.
+**Current status:** released as `0.1.0` for Sunrise 26.3 build `9425651`. [Download the release](https://github.com/EAnathos/gamma-utils-sunrise/releases/tag/v0.1.0).
 
 ## Features
 
